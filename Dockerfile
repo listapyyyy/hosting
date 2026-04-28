@@ -11,7 +11,7 @@ COPY . .
 
 # Placeholder for future build step (e.g. npm run build, vite, etc.)
 # For now we just use static files as-is
-RUN mkdir -p /app/dist && cp -r . /app/dist
+RUN mkdir -p /app/dist && find . -maxdepth 1 -not -name '.' -not -name 'dist' -exec cp -r {} /app/dist/ \;
 
 # ─────────────────────────────────────────────────────────────
 # Stage 2: Serve
